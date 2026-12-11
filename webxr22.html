@@ -66,4 +66,14 @@
           // Sync ALL Cannon position buffers so physics never snaps back to the table
           if (this.el.body) {
             this.el.body.type = CANNON.Body.DYNAMIC;
-            this.el.body.position.set(this.objPos.x, this.objPos
+            this.el.body.position.set(this.objPos.x, this.objPos.y, this.objPos.z);
+            this.el.body.previousPosition.set(this.objPos.x, this.objPos.y, this.objPos.z);
+            this.el.body.interpolatedPosition.set(this.objPos.x, this.objPos.y, this.objPos.z);
+            this.el.body.updateMassProperties();
+            this.el.body.wakeUp();
+          }
+
+          this.applyThrowVelocity();
+        },
+
+        tick: function (time
